@@ -1,0 +1,529 @@
+:root {
+      --primary-color: #1e3a8a; /* Biru Tua */
+      --secondary-color: #10b981; /* Hijau (Aksen Sukses) */
+      --accent-color: #f59e0b; /* Kuning (Aksen Warning) */
+      --danger-color: #ef4444; /* Merah */
+      --info-color: #3b82f6; /* Biru Info */
+      --dark-color: #1f2937; /* Teks Utama Gelap (Header Tabel) */
+      --light-color: #fcfcfd; /* Latar Belakang Konten / Card Body */
+      --text-color: #374151; /* Teks Sekunder */
+      --border-color: #e5e7eb; /* Garis tepi soft */
+        --soft-gray-bg: #f5f6fa; /* Latar belakang body */
+      
+        /* Gradien Konsisten */
+        --gradient-blue-start: #1e3a8a;
+        --gradient-blue-end: #3b82f6;
+        --gradient-primary: linear-gradient(90deg, var(--gradient-blue-start) 0%, var(--gradient-blue-end) 100%);
+      --gradient-secondary: linear-gradient(90deg, var(--secondary-color) 0%, #34d399 100%);
+        --gradient-warning: linear-gradient(90deg, var(--accent-color) 0%, #fbbf24 100%);
+    
+        /* Shadow modern yang lebih menonjol */
+      --shadow-light: 0 2px 4px rgba(15, 23, 42, 0.08);
+      --shadow-medium: 0 8px 16px rgba(15, 23, 42, 0.12);
+      --shadow-large: 0 16px 32px rgba(15, 23, 42, 0.16);
+    
+        --border-radius-card: 16px;
+        --border-radius-input: 10px;
+        --border-radius-button: 999px; /* Pill/rounded button */
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    /* Updated Body Style (Sticky Footer Setup) */
+    html, body {
+        height: 100%;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--soft-gray-bg);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-size: 14px;
+        display: flex;
+        flex-direction: column;
+    }
+    main {
+        flex-grow: 1;
+    }
+    /* Heading (Untuk Judul Konten Utama) */
+    h1, h2, h3, h4, h5 {
+        color: var(--dark-color);
+        font-weight: 700;
+    }
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    
+    /* ======= 1. NAVBAR STYLES ======= */
+    .navbar {
+      background: var(--gradient-primary) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: none;
+      padding: 0.75rem 0;
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: white !important;
+      gap: 0.5rem;
+    }
+    
+    .navbar-brand:hover {
+      color: #f0f9ff !important;
+      transform: none;
+    }
+    
+    .navbar-brand i {
+      background: var(--gradient-secondary);
+      padding: 0.5rem;
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+    
+    .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 500;
+      padding: 0.4rem 1rem !important;
+      border-radius: var(--border-radius-button);
+      font-size: 0.9rem;
+    }
+    
+    .nav-link:hover {
+      color: white !important;
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-1px);
+    }
+    .nav-link::before, .nav-link:hover::before { content: none; }
+    .navbar-nav .dropdown-menu {
+        border-radius: var(--border-radius-input);
+        box-shadow: var(--shadow-medium);
+        margin-top: 10px;
+        font-size: 0.9rem; /* Menyamakan font dropdown */
+    }
+    
+    
+    /* ======= 2. HERO & WELCOME STYLES ======= */
+    .hero {
+      background: var(--gradient-primary);
+      background-size: cover;
+      padding: 5rem 0;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+        box-shadow: var(--shadow-large);
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.05), rgba(0,0,0,0.4));
+      z-index: 1;
+    }
+    
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        color: white;
+    }
+    
+    .hero p {
+      font-size: 1.1rem;
+    }
+    .hero .btn-light {
+        color: var(--dark-color);
+        background: white;
+        font-weight: 700;
+        box-shadow: var(--shadow-medium);
+        transform: translateY(-2px);
+    }
+    .hero .btn-light:hover {
+        background: var(--light-color);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-large);
+    }
+    
+    /* Facility Cards (welcome.blade.php) */
+    .card-img-top {
+        object-fit: cover;
+        height: 200px;
+    }
+    .rounded-4 {
+        border-radius: var(--border-radius-card) !important;
+    }
+    
+    
+    /* ======= 3. CARD STYLES (General & Auth) ======= */
+    .card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow-medium);
+      background: var(--light-color);
+      overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+      border-radius: var(--border-radius-card) var(--border-radius-card) 0 0;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px) scale(1.005);
+      box-shadow: var(--shadow-large);
+    }
+    
+    .card:hover::before {
+      height: 4px;
+      background: var(--gradient-secondary);
+    }
+    
+    .card-header {
+      background: var(--light-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.1rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-color);
+        /* Dihilangkan text-transform: uppercase */
+    }
+    
+    .card-body {
+      padding: 1.8rem;
+    }
+    
+    /* Card Header Overrides (For Auth Views: Login/Register/Confirm) */
+    .card-header.bg-primary, 
+    .card-header.bg-success,
+    .card-header.bg-secondary {
+        padding: 1.5rem;
+        font-size: 1.25rem;
+        color: white !important;
+        font-weight: 800;
+        text-transform: none;
+        border-bottom: none;
+    }
+    .card-header.bg-primary {
+        background: var(--gradient-primary) !important;
+    }
+    .card-header.bg-success {
+        background: var(--gradient-secondary) !important;
+    }
+    .card-header.bg-secondary {
+        background: var(--dark-color) !important;
+    }
+    /* Reset for standard .card:before strip when colored header is used */
+    .card-header.bg-primary ~ .card-body::before, 
+    .card-header.bg-success ~ .card-body::before {
+        content: none;
+    }
+    
+    
+    /* ======= 4. BUTTON STYLES ======= */
+    .btn {
+      border-radius: var(--border-radius-button);
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.9rem;
+      color: white;
+        transition: all 0.3s ease;
+    }
+    
+    /* Tombol Aksi Kecil di Tabel (NEW/Minimalis) */
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    /* Tambahan style untuk tombol ikon saja */
+    .btn-sm.btn-icon-only {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+    
+    
+    .btn-primary {
+      background: var(--gradient-primary);
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+        border: none;
+    }
+    
+    .btn-primary:hover {
+      background: var(--gradient-blue-end);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(30, 58, 138, 0.35);
+    }
+    
+    .btn-success {
+        background: var(--gradient-secondary);
+        box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+        border: none;
+    }
+    .btn-success:hover {
+        background: #059669;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgba(16, 185, 129, 0.35);
+    }
+    
+    .btn-warning {
+      background: var(--gradient-warning);
+      color: var(--dark-color);
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        border: none;
+    }
+    
+    .btn-warning:hover {
+      background: linear-gradient(90deg, #d97706 0%, var(--accent-color) 100%);
+      transform: translateY(-1px);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(90deg, var(--danger-color) 0%, #f87171 100%);
+        color: white;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        border: none;
+    }
+    
+    .btn-danger:hover {
+      background: linear-gradient(90deg, #dc2626 0%, var(--danger-color) 100%);
+      transform: translateY(-1px);
+    }
+    
+    /* Button Info (Used for 'Bayar') */
+    .btn-info {
+        background: var(--info-color);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    }
+    .btn-info:hover {
+        background: #2563eb;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgba(59, 130, 246, 0.4);
+    }
+    
+    /* Button Secondary (Used for 'Batal' or 'Kembali') */
+    .btn-secondary {
+        background: var(--border-color);
+        color: var(--dark-color);
+        border: none;
+        box-shadow: none;
+    }
+    .btn-secondary:hover {
+        background: #d1d5db;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-light);
+    }
+    
+    /* Button Link (Used in Auth/Verify) */
+    .btn-link {
+        color: var(--primary-color) !important;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0 !important;
+    }
+    .btn-link:hover {
+        color: var(--gradient-blue-end) !important;
+        text-decoration: underline;
+    }
+    
+    .btn::before, .btn:hover::before { content: none; }
+    
+    
+    /* ======= 5. FORM STYLES ======= */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-control,
+    .form-select {
+      border-radius: var(--border-radius-input);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 0.9rem;
+      background: white;
+      font-size: 0.9rem;
+    }
+    
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--gradient-blue-end);
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+    }
+    
+    .form-text {
+        font-size: 0.8rem;
+    }
+    
+    .col-form-label {
+        font-weight: 600;
+        color: var(--dark-color);
+        font-size: 0.9rem;
+    }
+    
+    .form-check-label {
+        font-size: 0.9rem;
+    }
+    .invalid-feedback {
+        font-size: 0.8rem;
+    }
+    
+    
+    /* ======= 6. TABLE STYLES (Minimalis) ======= */
+    .table {
+      border-radius: var(--border-radius-input);
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      background: white;
+      border: 1px solid var(--border-color);
+        /* Mengurangi margin agar tabel lebih minimalis */
+        margin-bottom: 0;
+    }
+    
+    .table th {
+      background: var(--dark-color);
+      color: white;
+      font-weight: 600;
+      /* Dihilangkan text-transform: uppercase */
+      letter-spacing: 0.2px;
+      border: none;
+      padding: 0.7rem 0.8rem; /* Padding lebih kecil */
+    }
+    
+    .table td {
+      padding: 0.7rem 0.8rem; /* Padding lebih kecil */
+      border-color: var(--border-color);
+        background: var(--light-color);
+        font-size: 0.85rem;
+        vertical-align: middle;
+    }
+    .table tbody tr:nth-child(even) td {
+        background: #fcfcfd;
+    }
+    
+    .table tbody tr:hover td {
+        background: rgba(59, 130, 246, 0.08);
+    }
+    
+    
+    /* ======= 7. ALERT STYLES ======= */
+    .alert {
+        border-radius: var(--border-radius-input);
+        font-size: 0.9rem;
+        padding: 1rem 1.5rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-light);
+        border: none;
+    }
+    .alert-success {
+        background: #dcfce7 !important;
+        color: #166534 !important;
+        border-left: 5px solid #4ade80 !important;
+    }
+    .alert-danger {
+        background: #fee2e2 !important;
+        color: #991b1b !important;
+        border-left: 5px solid #f87171 !important;
+    }
+    .alert-warning {
+        background: #fffbeb !important;
+        color: #b45309 !important;
+        border-left: 5px solid #fcd34d !important;
+    }
+    
+    /* ======= 8. FOOTER STYLES (Sticky) ======= */
+    .footer {
+      background: var(--dark-color);
+      color: white;
+      padding: 2rem 0;
+      position: relative;
+      overflow: hidden;
+        border-top: 5px solid var(--gradient-blue-end);
+        /* Sudah diatur oleh body flexbox */
+    }
+    
+    .footer::before {
+        content: none;
+    }
+    
+    .footer h5 {
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+    
+    .footer a {
+      color: #bfdbfe;
+      font-size: 0.9rem;
+    }
+    
+    .footer a:hover {
+      color: white;
+    }
+    
+    
+    /* ======= 9. UTILITIES ======= */
+    .container {
+      max-width: 1200px;
+      padding: 0 1rem;
+    }
+    .card-group .card {
+        margin-right: 15px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .card-body {
+        padding: 1.5rem;
+      }
+        .card-header {
+            padding: 1rem;
+        }
+        .card-header.bg-primary, .card-header.bg-success, .card-header.bg-secondary {
+            padding: 1.2rem;
+            font-size: 1.1rem;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        .btn-sm {
+            padding: 0.3rem 0.6rem;
+        }
+        .btn-sm.btn-icon-only {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+        .table th, .table td {
+            padding: 0.6rem 0.5rem;
+        }
+        .col-form-label {
+            text-align: left !important;
+        }
+    }
